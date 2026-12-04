@@ -1,1 +1,1570 @@
 
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#01497c">
+<title>Ռոբերրտ և Իռեն | Նշանադրություն</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@300;400;500;600;700&family=Noto+Sans+Armenian:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --blue-light: #89c2d9;
+    --blue: #468faf;
+    --navy: #01497c;
+    --ice: #cee5f2;
+    --milk: #faf8f3;
+    --silver: #c0c0c0;
+    --serif: 'Noto Serif Armenian', serif;
+    --sans: 'Noto Sans Armenian', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--serif);
+    background: var(--milk);
+    color: var(--navy);
+    overflow-x: hidden;
+}
+
+body.locked {
+    overflow: hidden;
+}
+
+button, input {
+    font-family: var(--sans);
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+/* ───── ԲԱՑՎՈՂ ԴՈՒՌ ───── */
+
+.entrance {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #e6e3de;
+    perspective: 1500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: opacity 1s, visibility 1s;
+}
+
+.entrance.finished {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.behind-door {
+    position: absolute;
+    inset: 0;
+    background: url('IMG_0841.JPG') center 40% / cover;
+}
+
+.behind-door::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 40%,
+        rgba(1,73,124,.4)
+    );
+}
+
+.door {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        #e9e5de,
+        #fffdf8 25%,
+        #f7f4ee 65%,
+        #e4dfd6
+    );
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 2.3s cubic-bezier(.65,0,.2,1);
+    box-shadow: 12px 0 40px #0003;
+    border: 9px solid #e9e5df;
+}
+
+.entrance.open .door {
+    transform: rotateY(-108deg);
+}
+
+.door-panel {
+    position: absolute;
+    left: 9%;
+    right: 9%;
+    border: 5px double #dcd7ce;
+    box-shadow:
+        inset 3px 3px 9px #c9c4ba70,
+        3px 3px 8px #ffffff;
+    background: linear-gradient(
+        145deg,
+        #f7f4ed,
+        #fffdf8
+    );
+}
+
+.panel-top {
+    top: 5%;
+    height: 36%;
+    border-radius: 48% 48% 2px 2px / 25% 25% 2px 2px;
+}
+
+.panel-middle {
+    top: 45%;
+    height: 18%;
+}
+
+.panel-bottom {
+    top: 67%;
+    bottom: 5%;
+}
+
+.lock {
+    position: absolute;
+    top: 48%;
+    right: 5%;
+    width: 38px;
+    height: 100px;
+    border-radius: 25px;
+    background: linear-gradient(
+        100deg,
+        #92989e,
+        #f8fafb 30%,
+        #b4bbc1 55%,
+        #eef1f4 80%,
+        #8e969d
+    );
+    box-shadow: 2px 4px 8px #0003;
+}
+
+.keyhole {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 18px;
+    background: #555c62;
+    clip-path: polygon(
+        25% 0,75% 0,100% 30%,
+        65% 55%,90% 100%,
+        10% 100%,35% 55%,0 30%
+    );
+}
+
+.key-button {
+    position: absolute;
+    z-index: 5;
+    right: 11%;
+    top: 46%;
+    width: 100px;
+    background: none;
+    border: none;
+    filter: drop-shadow(3px 6px 5px #0004);
+    animation: keyFloat 2.6s ease-in-out infinite;
+}
+
+.key-button svg {
+    width: 100%;
+    overflow: visible;
+}
+
+.key-button.turn {
+    animation: keyTurn .8s ease forwards;
+}
+
+@keyframes keyFloat {
+    0%,100% { transform: translateY(0) rotate(-12deg); }
+    50% { transform: translateY(-10px) rotate(-5deg); }
+}
+
+@keyframes keyTurn {
+    0% { transform: rotate(-12deg); }
+    100% { transform: translateX(25px) rotate(85deg); }
+}
+
+.open-hint {
+    position: absolute;
+    top: 61%;
+    right: 5%;
+    left: 5%;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #898780;
+    animation: hintPulse 2s infinite;
+}
+
+@keyframes hintPulse {
+    50% { opacity: .4; }
+}
+
+/* ───── ՀԻՄՆԱԿԱՆ ԷՋ ───── */
+
+main {
+    max-width: 760px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.hero {
+    position: relative;
+    height: 100svh;
+    min-height: 600px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-photo {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(1,73,124,.05),
+        transparent 30%,
+        rgba(1,35,60,.15) 50%,
+        rgba(1,35,60,.88)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 20px 75px;
+    width: 100%;
+}
+
+.hero-content .small-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 300;
+    margin-bottom: 25px;
+}
+
+.names {
+    font-size: clamp(38px, 10vw, 66px);
+    font-weight: 400;
+    line-height: 1.5;
+    text-shadow: 0 3px 20px #0003;
+}
+
+.names span {
+    display: block;
+    font-size: 25px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ice);
+}
+
+.hero-date {
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-top: 24px;
+}
+
+.scroll-arrow {
+    display: block;
+    margin: 25px auto 0;
+    width: 16px;
+    height: 16px;
+    border-right: 1px solid white;
+    border-bottom: 1px solid white;
+    transform: rotate(45deg);
+    animation: arrow 1.8s infinite;
+}
+
+@keyframes arrow {
+    50% {
+        transform: translateY(9px) rotate(45deg);
+        opacity: .4;
+    }
+}
+
+/* ───── ԶԱՐԴԱՐԱՆՔՆԵՐ ───── */
+
+.section {
+    position: relative;
+    padding: 85px 26px;
+    text-align: center;
+}
+
+.ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 0 auto 30px;
+    color: #a5adb5;
+}
+
+.ornament::before,
+.ornament::after {
+    content: "";
+    width: 65px;
+    height: 1px;
+    background: linear-gradient(
+        90deg, transparent, #a5adb5, transparent
+    );
+}
+
+.diamond {
+    width: 9px;
+    height: 9px;
+    border: 1px solid #a5adb5;
+    transform: rotate(45deg);
+}
+
+.section-title {
+    font-size: clamp(24px, 6vw, 34px);
+    font-weight: 400;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.description {
+    font-size: 15px;
+    line-height: 2.2;
+    font-weight: 400;
+    max-width: 450px;
+    margin: auto;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1.1s, transform 1.1s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ───── ՀՐԱՎԵՐ ───── */
+
+.invitation {
+    background: radial-gradient(
+        ellipse at top,
+        var(--ice),
+        var(--milk) 75%
+    );
+}
+
+.invitation::before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border: 1px solid #b8c5cc;
+    pointer-events: none;
+}
+
+.invitation::after {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 1px solid #c0c0c055;
+    pointer-events: none;
+}
+
+.rings {
+    width: 90px;
+    margin: 0 auto 25px;
+}
+
+/* ───── ԼՈՒՍԱՆԿԱՐՆԵՐ ───── */
+
+.gallery {
+    position: relative;
+    padding: 45px 22px 65px;
+    background: var(--ice);
+}
+
+.photo-frame {
+    position: relative;
+    padding: 7px;
+    background: linear-gradient(
+        135deg,
+        #fff,
+        #b7c1c8,
+        #fff,
+        #a9b2bb
+    );
+    box-shadow: 0 12px 30px #01497c20;
+}
+
+.photo-frame img {
+    height: 430px;
+    object-fit: cover;
+}
+
+.photo-main {
+    width: 87%;
+    margin: auto;
+    border-radius: 180px 180px 3px 3px;
+}
+
+.photo-main img {
+    border-radius: 175px 175px 0 0;
+}
+
+.photo-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.photo-pair img {
+    height: 245px;
+}
+
+.photo-pair .photo-frame:last-child {
+    margin-top: 38px;
+}
+
+.gallery-caption {
+    text-align: center;
+    margin-top: 35px;
+    font-size: 16px;
+    line-height: 1.9;
+    font-style: italic;
+}
+
+/* ───── ՕՐԱՑՈՒՅՑ ───── */
+
+.calendar-section {
+    background: var(--milk);
+}
+
+.calendar {
+    max-width: 360px;
+    margin: 35px auto 0;
+    padding: 24px 16px;
+    border: 1px solid #c0c0c0;
+    position: relative;
+}
+
+.calendar::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid #cee5f2;
+    pointer-events: none;
+}
+
+.month {
+    font-size: 20px;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
+    gap: 7px 0;
+    font-family: var(--sans);
+    font-size: 12px;
+}
+
+.calendar-grid span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    position: relative;
+}
+
+.weekday {
+    color: var(--blue);
+    font-size: 10px;
+}
+
+.special-day {
+    color: white;
+    font-weight: 600;
+    z-index: 1;
+}
+
+.special-day svg {
+    position: absolute;
+    width: 39px;
+    height: 39px;
+    z-index: -1;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.13); }
+}
+
+/* ───── ՀԵՏՀԱՇՎԱՐԿ ───── */
+
+.countdown-section {
+    color: white;
+    background: linear-gradient(
+        140deg,
+        var(--navy),
+        var(--blue),
+        var(--blue-light)
+    );
+    padding: 65px 20px;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    max-width: 430px;
+    margin: 30px auto 0;
+}
+
+.time-box {
+    padding: 20px 4px;
+    border: 1px solid #ffffff80;
+    background: #ffffff0d;
+    border-radius: 45px 45px 0 0;
+    backdrop-filter: blur(5px);
+}
+
+.time-number {
+    display: block;
+    font-size: clamp(25px,7vw,40px);
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-label {
+    display: block;
+    font-size: 10px;
+    margin-top: 10px;
+    font-family: var(--sans);
+}
+
+/* ───── ՎԱՅՐԸ ԵՎ ԺԱՄԸ ───── */
+
+.location {
+    background: linear-gradient(
+        180deg,
+        var(--milk),
+        var(--ice)
+    );
+}
+
+.location-icon {
+    width: 45px;
+    height: 55px;
+    margin: 0 auto 25px;
+}
+
+.venue {
+    font-size: 27px;
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.event-time {
+    font-size: 46px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin: 20px 0;
+}
+
+.map-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+    background: var(--navy);
+    color: white;
+    padding: 16px 30px;
+    border: 1px solid #bfcbd3;
+    outline: 1px solid var(--navy);
+    outline-offset: 4px;
+    margin-top: 25px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.map-button:hover {
+    background: var(--blue);
+}
+
+/* ───── ՄԱՍՆԱԿՑՈՒԹՅԱՆ ՀԱՍՏԱՏՈՒՄ ───── */
+
+.rsvp-section {
+    background: var(--milk);
+}
+
+.rsvp-form {
+    max-width: 400px;
+    margin: 30px auto 0;
+    text-align: left;
+}
+
+.field-label {
+    display: block;
+    font-family: var(--sans);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.name-input {
+    width: 100%;
+    padding: 16px 14px;
+    border: 1px solid #b9cbd5;
+    background: transparent;
+    color: var(--navy);
+    font-size: 16px;
+    border-radius: 0;
+    outline: none;
+    margin-bottom: 25px;
+}
+
+.name-input:focus {
+    border-color: var(--navy);
+}
+
+.response-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.response-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.response-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.response-option span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: 15px;
+    border: 1px solid #b9cbd5;
+    color: var(--navy);
+    text-align: center;
+    font-size: 13px;
+    transition: .35s;
+}
+
+.response-option input:checked + span {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+    box-shadow: 0 5px 15px #01497c20;
+}
+
+.response-option input:focus-visible + span {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.submit-button {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    background: linear-gradient(
+        110deg,
+        var(--navy),
+        var(--blue)
+    );
+    border: none;
+    color: white;
+    font-size: 13px;
+    margin-top: 25px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.submit-button:active {
+    transform: scale(.98);
+}
+
+.form-message {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 20px;
+}
+
+/* ───── ՎԵՐՋԱԲԱՆ ───── */
+
+.footer {
+    position: relative;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 65px 25px 45px;
+}
+
+.monogram {
+    font-size: 65px;
+    font-weight: 300;
+    color: var(--ice);
+    letter-spacing: -10px;
+    margin-right: 10px;
+}
+
+.footer p {
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 18px;
+}
+
+.footer-date {
+    font-size: 11px !important;
+    letter-spacing: 4px;
+    opacity: .7;
+}
+
+/* ───── ԱՐԾԱԹԱՓԱՅԼ ՄԱՍՆԻԿՆԵՐ ───── */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+}
+
+.particle {
+    position: absolute;
+    top: -20px;
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #b7c3ce,
+        #e5f3ff
+    );
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translate(var(--drift),110vh)
+                   rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media (min-width: 761px) {
+    body {
+        background: #dceaf1;
+    }
+
+    main {
+        box-shadow: 0 0 60px #01497c15;
+    }
+
+    .door,
+    .behind-door {
+        width: 520px;
+        left: calc(50% - 260px);
+        right: auto;
+    }
+
+    .photo-pair img {
+        height: 350px;
+    }
+}
+
+@media (max-width: 380px) {
+    .section {
+        padding: 65px 22px;
+    }
+
+    .photo-frame img {
+        height: 350px;
+    }
+
+    .photo-pair img {
+        height: 200px;
+    }
+
+    .countdown {
+        gap: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body class="locked">
+
+<!-- ԲԱՑՎՈՂ ԴՈՒՌ -->
+
+<div class="entrance" id="entrance">
+
+    <div class="behind-door"></div>
+
+    <div class="door">
+
+        <div class="door-panel panel-top"></div>
+        <div class="door-panel panel-middle"></div>
+        <div class="door-panel panel-bottom"></div>
+
+        <div class="lock">
+            <div class="keyhole"></div>
+        </div>
+
+        <button
+            class="key-button"
+            id="openKey"
+            aria-label="Բացել հրավերը"
+        >
+            <svg viewBox="0 0 160 90">
+                <defs>
+                    <linearGradient id="silverKey"
+                        x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="25%" stop-color="#a4adb6"/>
+                        <stop offset="48%" stop-color="#f7f9fb"/>
+                        <stop offset="75%" stop-color="#929da7"/>
+                        <stop offset="100%" stop-color="#e3e8ed"/>
+                    </linearGradient>
+                </defs>
+
+                <g fill="none"
+                   stroke="url(#silverKey)"
+                   stroke-width="8">
+
+                    <circle cx="37" cy="45" r="27"/>
+
+                    <path d="M37 18
+                             C8 30 8 60 37 72
+                             C66 60 66 30 37 18"/>
+
+                    <path d="M37 18
+                             C55 35 55 55 37 72
+                             C19 55 19 35 37 18"/>
+
+                    <circle cx="37" cy="45" r="8"/>
+
+                    <path d="M64 45 H145 V61
+                             H133 V52 H121 V63 H110 V45"
+                          stroke-linejoin="round"/>
+                </g>
+            </svg>
+        </button>
+
+        <p class="open-hint">
+            Հպվեք բանալուն՝ հրավերը բացելու համար
+        </p>
+
+    </div>
+
+</div>
+
+<div class="particles" id="particles"></div>
+
+<main id="invitation" inert>
+
+    <!-- ԱՌԱՋԻՆ ԼՈՒՍԱՆԿԱՐ -->
+
+    <section class="hero">
+
+        <img
+            class="hero-photo"
+            src="IMG_0841.JPG"
+            alt="Ռոբերրտ և Իռեն"
+        >
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <p class="small-title">
+                ՆՇԱՆԱԴՐՈՒԹՅԱՆ ՀՐԱՎԵՐ
+            </p>
+
+            <h1 class="names">
+                Ռոբերրտ
+                <span>և</span>
+                Իռեն
+            </h1>
+
+            <p class="hero-date">
+                13 · 03 · 2027
+            </p>
+
+            <a href="#welcome"
+               class="scroll-arrow"
+               aria-label="Շարունակել">
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ՀՐԱՎԵՐԻ ՏԵՔՍՏ -->
+
+    <section class="section invitation" id="welcome">
+
+        <div class="reveal">
+
+            <div class="ornament">
+                <div class="diamond"></div>
+            </div>
+
+            <svg class="rings" viewBox="0 0 120 85">
+                <defs>
+                    <linearGradient id="ringSilver">
+                        <stop offset="0%" stop-color="#8596a4"/>
+                        <stop offset="50%" stop-color="#e3e9ee"/>
+                        <stop offset="100%" stop-color="#9ba9b5"/>
+                    </linearGradient>
+                </defs>
+
+                <circle cx="45" cy="48" r="28"
+                        fill="none"
+                        stroke="url(#ringSilver)"
+                        stroke-width="4"/>
+
+                <circle cx="77" cy="48" r="28"
+                        fill="none"
+                        stroke="url(#ringSilver)"
+                        stroke-width="4"/>
+
+                <path d="M65 19 L71 8 H83 L89 19 L77 32 Z"
+                      fill="#cee5f2"
+                      stroke="#a5b6c2"
+                      stroke-width="1.5"/>
+            </svg>
+
+            <h2 class="section-title">
+                Սիրելի՛ հյուրեր
+            </h2>
+
+            <p class="description">
+                Սիրով հրավիրում ենք ձեզ
+                ներկա գտնվելու մեր նշանադրության
+                արարողությանը և մեզ հետ կիսելու
+                մեր կյանքի այս գեղեցիկ ու
+                անմոռանալի օրվա երջանկությունը։
+            </p>
+
+            <br>
+
+            <p class="description">
+                Ձեր ներկայությունը մեր տոնն
+                ավելի ջերմ և հիշարժան կդարձնի։
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ԼՈՒՍԱՆԿԱՐՆԵՐ -->
+
+    <section class="gallery">
+
+        <div class="photo-frame photo-main reveal">
+            <img src="IMG_0842.JPG"
+                 alt="Մեր գեղեցիկ պահերը"
+                 loading="lazy">
+        </div>
+
+        <div class="photo-pair">
+
+            <div class="photo-frame reveal">
+                <img src="IMG_0843.JPG"
+                     alt="Մեր հիշողությունները"
+                     loading="lazy">
+            </div>
+
+            <div class="photo-frame reveal">
+                <img src="IMG_0844.JPG"
+                     alt="Մեր սիրո պատմությունը"
+                     loading="lazy">
+            </div>
+
+        </div>
+
+        <p class="gallery-caption reveal">
+            Մեր պատմության<br>
+            նոր գլխի սկիզբը...
+        </p>
+
+    </section>
+
+    <!-- ՕՐԱՑՈՒՅՑ -->
+
+    <section class="section calendar-section">
+
+        <div class="reveal">
+
+            <div class="ornament">
+                <div class="diamond"></div>
+            </div>
+
+            <h2 class="section-title">
+                Մեր կարևոր օրը
+            </h2>
+
+            <div class="calendar">
+
+                <h3 class="month">Մարտ 2027</h3>
+
+                <div class="calendar-grid" id="calendarGrid">
+
+                    <span class="weekday">Երկ</span>
+                    <span class="weekday">Երք</span>
+                    <span class="weekday">Չրք</span>
+                    <span class="weekday">Հնգ</span>
+                    <span class="weekday">Ուրբ</span>
+                    <span class="weekday">Շբթ</span>
+                    <span class="weekday">Կիր</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ՀԵՏՀԱՇՎԱՐԿ -->
+
+    <section class="section countdown-section">
+
+        <div class="reveal">
+
+            <h2 class="section-title">
+                Մինչ մեր հանդիպումը մնացել է
+            </h2>
+
+            <div class="countdown" id="countdown">
+
+                <div class="time-box">
+                    <span class="time-number" id="days">00</span>
+                    <span class="time-label">Օր</span>
+                </div>
+
+                <div class="time-box">
+                    <span class="time-number" id="hours">00</span>
+                    <span class="time-label">Ժամ</span>
+                </div>
+
+                <div class="time-box">
+                    <span class="time-number" id="minutes">00</span>
+                    <span class="time-label">Րոպե</span>
+                </div>
+
+                <div class="time-box">
+                    <span class="time-number" id="seconds">00</span>
+                    <span class="time-label">Վայրկյան</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ՎԱՅՐԸ ԵՎ ԺԱՄԸ -->
+
+    <section class="section location">
+
+        <div class="reveal">
+
+            <div class="ornament">
+                <div class="diamond"></div>
+            </div>
+
+            <h2 class="section-title">
+                Վայրը և ժամը
+            </h2>
+
+            <svg class="location-icon"
+                 viewBox="0 0 48 60"
+                 fill="none">
+
+                <path d="M24 56
+                         C24 56 4 32 4 23
+                         A20 20 0 1 1 44 23
+                         C44 32 24 56 24 56Z"
+                      stroke="#468faf"
+                      stroke-width="1.5"/>
+
+                <circle cx="24" cy="22" r="7"
+                        stroke="#468faf"
+                        stroke-width="1.5"/>
+
+            </svg>
+
+            <h3 class="venue">
+                Ադանա կոմպլեքս
+            </h3>
+
+            <p class="description">
+                Սիրով սպասում ենք ձեզ
+            </p>
+
+            <p class="event-time">17:30</p>
+
+            <p class="description">
+                13 մարտի, 2027 թ.
+            </p>
+
+            <a class="map-button"
+               href="https://www.google.com/maps/dir/40.2033384,44.5297669/Adana+Complex,+2F5C%2B6M,+Araksavan/@40.2042216,44.5306291,13.32z/data=!4m8!4m7!1m0!1m5!1m1!1s0x406ac90044921317:0x8dd29efa5ffd334e!2m2!1d44.4716875!2d40.0080625?entry=ttu"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <svg width="17" height="20"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+
+                Ինչպես հասնել
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ՄԱՍՆԱԿՑՈՒԹՅԱՆ ՀԱՍՏԱՏՈՒՄ -->
+
+    <section class="section rsvp-section">
+
+        <div class="reveal">
+
+            <div class="ornament">
+                <div class="diamond"></div>
+            </div>
+
+            <h2 class="section-title">
+                Մասնակցության հաստատում
+            </h2>
+
+            <p class="description">
+                Խնդրում ենք տեղեկացնել մեզ
+                ձեր մասնակցության մասին։
+            </p>
+
+            <form class="rsvp-form" id="rsvpForm">
+
+                <label class="field-label" for="guestName">
+                    Ձեր անունը և ազգանունը
+                </label>
+
+                <input
+                    class="name-input"
+                    type="text"
+                    id="guestName"
+                    name="Անուն և ազգանուն"
+                    placeholder="Անուն, ազգանուն"
+                    autocomplete="name"
+                    required
+                >
+
+                <div class="response-options">
+
+                    <label class="response-option">
+
+                        <input
+                            type="radio"
+                            name="Մասնակցություն"
+                            value="Այո, սիրով կմասնակցեմ"
+                            required
+                        >
+
+                        <span>
+                            Այո, սիրով կմասնակցեմ 🤍
+                        </span>
+
+                    </label>
+
+                    <label class="response-option">
+
+                        <input
+                            type="radio"
+                            name="Մասնակցություն"
+                            value="Ցավոք չեմ կարող մասնակցել"
+                        >
+
+                        <span>
+                            Ցավոք չեմ կարող մասնակցել
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Հաստատել
+                </button>
+
+                <p class="form-message"
+                   id="formMessage"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- ՎԵՐՋԱԲԱՆ -->
+
+    <footer class="footer">
+
+        <div class="reveal">
+
+            <div class="monogram">ՌԻ</div>
+
+            <p>
+                Սիրով սպասում ենք ձեզ
+            </p>
+
+            <p>
+                Ռոբերրտ և Իռեն
+            </p>
+
+            <p class="footer-date">
+                13 · 03 · 2027
+            </p>
+
+        </div>
+
+    </footer>
+
+</main>
+
+<script>
+
+/* ───── ԴՌԱՆ ԲԱՑՈՒՄ ───── */
+
+const entrance = document.getElementById('entrance');
+const openKey = document.getElementById('openKey');
+const invitation = document.getElementById('invitation');
+
+openKey.addEventListener('click', () => {
+
+    openKey.disabled = true;
+    openKey.classList.add('turn');
+
+    setTimeout(() => {
+        entrance.classList.add('open');
+    }, 650);
+
+    setTimeout(() => {
+
+        entrance.classList.add('finished');
+        document.body.classList.remove('locked');
+        invitation.removeAttribute('inert');
+
+        window.scrollTo(0, 0);
+
+        createParticles(65);
+
+    }, 2450);
+
+});
+
+/* ───── ԱՐԾԱԹԱՓԱՅԼ ՄԱՍՆԻԿՆԵՐ ───── */
+
+function createParticles(amount = 35) {
+
+    if (window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches) return;
+
+    const container = document.getElementById('particles');
+
+    for (let i = 0; i < amount; i++) {
+
+        const particle = document.createElement('div');
+
+        particle.className = 'particle';
+
+        particle.style.left = Math.random() * 100 + '%';
+
+        particle.style.width =
+            (Math.random() * 5 + 2) + 'px';
+
+        particle.style.height =
+            (Math.random() * 8 + 3) + 'px';
+
+        particle.style.opacity = Math.random() * .7 + .3;
+
+        particle.style.animationDuration =
+            (Math.random() * 3 + 3) + 's';
+
+        particle.style.animationDelay =
+            Math.random() * 1.5 + 's';
+
+        particle.style.setProperty(
+            '--drift',
+            (Math.random() * 180 - 90) + 'px'
+        );
+
+        container.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 8500);
+
+    }
+
+}
+
+/* ───── ԷՋԻ ՇԱՐԺԱՆԿԱՐՆԵՐ ───── */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+
+/* ───── ՕՐԱՑՈՒՅՑ ───── */
+
+const eventYear = 2027;
+const eventMonth = 2;
+const eventDay = 13;
+
+const calendarGrid = document.getElementById('calendarGrid');
+
+const firstDay =
+    (new Date(eventYear, eventMonth, 1).getDay() + 6) % 7;
+
+const totalDays =
+    new Date(eventYear, eventMonth + 1, 0).getDate();
+
+for (let i = 0; i < firstDay; i++) {
+
+    calendarGrid.appendChild(document.createElement('span'));
+
+}
+
+for (let day = 1; day <= totalDays; day++) {
+
+    const cell = document.createElement('span');
+
+    cell.textContent = day;
+
+    if (day === eventDay) {
+
+        cell.classList.add('special-day');
+
+        cell.innerHTML = `
+            <svg viewBox="0 0 40 40">
+                <path
+                    d="M20 35
+                       C16 31 3 23 3 13
+                       C3 2 15 1 20 10
+                       C25 1 37 2 37 13
+                       C37 23 24 31 20 35Z"
+                    fill="#468faf"
+                    stroke="#bfcbd3"
+                    stroke-width="1.5"
+                />
+            </svg>
+            ${day}
+        `;
+
+    }
+
+    calendarGrid.appendChild(cell);
+
+}
+
+/* ───── ՀԵՏՀԱՇՎԱՐԿ ───── */
+
+const eventDate =
+    new Date('2027-03-13T17:30:00+04:00').getTime();
+
+function updateCountdown() {
+
+    const distance = Math.max(
+        0,
+        eventDate - Date.now()
+    );
+
+    const days = Math.floor(distance / 86400000);
+
+    const hours = Math.floor(
+        (distance % 86400000) / 3600000
+    );
+
+    const minutes = Math.floor(
+        (distance % 3600000) / 60000
+    );
+
+    const seconds = Math.floor(
+        (distance % 60000) / 1000
+    );
+
+    document.getElementById('days').textContent =
+        String(days).padStart(2, '0');
+
+    document.getElementById('hours').textContent =
+        String(hours).padStart(2, '0');
+
+    document.getElementById('minutes').textContent =
+        String(minutes).padStart(2, '0');
+
+    document.getElementById('seconds').textContent =
+        String(seconds).padStart(2, '0');
+
+    if (distance === 0) {
+
+        document.getElementById('countdown').textContent =
+            'Մեր սպասված օրն արդեն եկել է 🤍';
+
+    }
+
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ───── ՄԱՍՆԱԿՑՈՒԹՅԱՆ ՀԱՍՏԱՏՈՒՄ ───── */
+
+/* Այստեղ հետագայում ավելացնել ձևաթղթի հղումը */
+
+const FORM_ENDPOINT = '';
+
+const rsvpForm = document.getElementById('rsvpForm');
+const formMessage = document.getElementById('formMessage');
+
+rsvpForm.addEventListener('submit', async (event) => {
+
+    event.preventDefault();
+
+    const button = rsvpForm.querySelector('.submit-button');
+
+    if (!FORM_ENDPOINT) {
+
+        formMessage.textContent =
+            'Պատասխանների ուղարկումը դեռ հասանելի չէ։';
+
+        return;
+
+    }
+
+    button.disabled = true;
+    button.textContent = 'Ուղարկվում է...';
+
+    try {
+
+        const response = await fetch(FORM_ENDPOINT, {
+
+            method: 'POST',
+
+            body: new FormData(rsvpForm),
+
+            headers: {
+                'Accept': 'application/json'
+            }
+
+        });
+
+        if (!response.ok) throw new Error();
+
+        formMessage.textContent =
+            'Շնորհակալություն, ձեր պատասխանն ընդունված է 🤍';
+
+        rsvpForm.reset();
+
+        createParticles(30);
+
+    } catch (error) {
+
+        formMessage.textContent =
+            'Չհաջողվեց ուղարկել պատասխանը։ Խնդրում ենք կրկին փորձել։';
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = 'Հաստատել';
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+
